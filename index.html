@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARENA DUEL — 1v1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+<main class="shell">
+  <header><div class="logo-mark">A</div><div><div class="eyebrow">COMBAT • COMPÉTITION • 1 CONTRE 1</div><h1>ARENA <span>DUEL</span></h1></div><div class="version">BÊTA 0.1</div></header>
+  <section id="menu" class="panel">
+    <div class="hero"><div class="tag">CHOISIS TON ARÈNE</div><h2>Un duel.<br><em>Deux légendes.</em></h2><p>Affronte un ami sur le même clavier ou défie quelqu’un en ligne.</p></div>
+    <div class="mode-grid">
+      <button class="mode-card" id="localBtn"><span class="mode-icon">⌨</span><strong>LOCAL</strong><small>Deux joueurs · même PC</small><b>JOUER EN LOCAL ↗</b></button>
+      <div class="mode-card online-card"><span class="mode-icon">◎</span><strong>EN LIGNE</strong><small>Crée un salon ou rejoins un ami</small>
+        <button id="createBtn" class="primary">CRÉER UN SALON</button>
+        <div class="join-row"><input id="roomInput" maxlength="5" placeholder="CODE" aria-label="Code du salon"><button id="joinBtn" class="secondary">REJOINDRE</button></div>
+      </div>
+    </div>
+    <div class="skins">
+      <div><div class="eyebrow">TON COMBATTANT</div><h3>Choisis ton style</h3></div>
+      <div class="skin-list" id="skinList">
+        <button class="skin active" data-skin="nova"><i class="swatch nova"></i><span>NOVA</span></button>
+        <button class="skin" data-skin="volt"><i class="swatch volt"></i><span>VOLT</span></button>
+        <button class="skin" data-skin="moss"><i class="swatch moss"></i><span>MOSS</span></button>
+        <button class="skin" data-skin="ember"><i class="swatch ember"></i><span>EMBER</span></button>
+        <button class="skin" data-skin="frost"><i class="swatch frost"></i><span>FROST</span></button>
+        <button class="skin" data-skin="shadow"><i class="swatch shadow"></i><span>SHADOW</span></button>
+        <button class="skin" data-skin="rose"><i class="swatch rose"></i><span>ROSE</span></button>
+        <button class="skin" data-skin="gold"><i class="swatch gold"></i><span>GOLD</span></button>
+      </div>
+    </div>
+    <p id="status" class="status">Prêt à combattre.</p>
+  </section>
+  <section id="gamePanel" class="panel game-panel hidden">
+    <div class="game-top"><div><div class="eyebrow" id="matchLabel">MODE LOCAL</div><h2>ARÈNE <span>01</span></h2></div><div class="room-badge" id="roomBadge">ENTRAÎNEMENT</div><button id="exitBtn" class="secondary">QUITTER</button></div>
+    <div class="hud"><div class="fighter-info"><b id="p1Name">JOUEUR 1</b><div class="health"><i id="p1Health"></i></div><small id="p1Damage">0%</small></div><div class="versus">VS</div><div class="fighter-info right"><b id="p2Name">JOUEUR 2</b><div class="health"><i id="p2Health"></i></div><small id="p2Damage">0%</small></div></div>
+    <canvas id="game" width="960" height="540"></canvas>
+    <div class="game-bottom"><span>J1 : A / D · W double saut · F attaquer (en ligne : flèches aussi)</span><span>J2 : ← / → bouger · ↑ sauter · L attaquer</span></div>
+    <div id="overlay" class="overlay hidden"><h2 id="overlayTitle">VICTOIRE !</h2><p id="overlayText">Le duel est terminé.</p><button id="againBtn" class="primary">REJOUER</button><button id="menuBtn" class="secondary">MENU</button></div>
+    <p id="netStatus" class="status">Combat en cours.</p>
+  </section>
+  <footer><a href="/" style="color:inherit">← RETOUR AU LAUNCHER</a><span>Prototype indépendant · Aucun contenu officiel Smash Bros.</span></footer>
+</main>
+<script src="client.js"></script>
+</body></html>

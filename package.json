@@ -1,0 +1,43 @@
+{
+  "name": "arena-duel",
+  "version": "0.7.0",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "server": "node server.js",
+    "launcher": "electron .",
+    "build:win": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.arenaduel.launcher",
+    "productName": "ARENA DUEL Launcher",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "launcher.html",
+      "launcher.css",
+      "launcher.js",
+      "index.html",
+      "style.css",
+      "client.js",
+      "server.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
